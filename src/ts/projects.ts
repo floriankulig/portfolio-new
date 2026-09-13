@@ -47,7 +47,7 @@ export const PROJECTS: Project[] = [
     ],
     categories: ["data", "development"],
     keywords: ["Bird's-Eye View", "Autonomous Driving"],
-    date: "May 2026 - ongoing",
+    date: "Jul 2026 - ongoing",
     stillDeveloping: true,
   },
   {
