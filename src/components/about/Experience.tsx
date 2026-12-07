@@ -10,10 +10,11 @@ export const Experience = () => (
       >
         <p>
           I work on 3D vision in the world-modelling team of TUM&apos;s humanoid
-          RoboCup team. We&apos;re building a label-efficient vision pipeline that
-          turns mostly unlabeled data into training signal through
-          auto-labeling and distillation, and architectures that leverage the
-          structure of the soccer field for perception and localization.
+          RoboCup team. We&apos;re building a{" "}
+          <b>label-efficient vision pipeline</b> that turns mostly unlabeled
+          data into training signal through{" "}
+          <b>auto-labeling and distillation</b>, and architectures that leverage
+          the structure of the soccer field for perception and localization.
         </p>
       </Entry>
       <Entry
@@ -21,18 +22,19 @@ export const Experience = () => (
         meta="Oct 2026 — Today"
       >
         <p>
-          I research end-to-end deep learning for 3D perception and trajectory
-          planning, with a focus on closed-loop simulation. I build
-          high-throughput C++ simulation pipelines that rerun recorded driving
-          data through different versions of the driving stack.
+          I research{" "}
+          <b>end-to-end deep learning for 3D perception and trajectory planning</b>,
+          with a focus on closed-loop simulation. I build{" "}
+          <b>high-throughput C++ simulation pipelines</b> that rerun recorded
+          driving data through different versions of the driving stack.
         </p>
       </Entry>
       <Entry title="Software Engineer — Capgemini" meta="Oct 2025 — Sep 2026">
         <p>
-          I led a team of eight engineers on an EU-wide VAT-fraud detection
-          platform for the public sector, built its first testing
+          I <b>led a team of eight engineers</b> on an EU-wide VAT-fraud
+          detection platform for the public sector, built its first testing
           infrastructure and led the migration off its legacy stack. I also
-          built MLOps tooling for a sovereign AI platform.
+          built <b>MLOps tooling</b> for a sovereign AI platform.
         </p>
       </Entry>
       <Entry
