@@ -1,6 +1,5 @@
 import { rgba } from "polished";
 import styled from "styled-components";
-import { YEARS_OF_EXPERIENCE } from "ts/content";
 
 const StyledIntro = styled.header`
   display: flex;
@@ -59,22 +58,18 @@ export const AboutIntro = () => (
       About Flo <span className="pronunciation">/floʊ/</span>
     </h1>
     <p>
-      Over the past {YEARS_OF_EXPERIENCE} years, I&apos;ve grown from writing my
-      first production code before university to leading delivery for an
-      eight-person engineering team. What has stayed constant is how I work:
-      I&apos;d rather understand a problem deeply and build something that holds
-      up than ship quickly and patch later.
+      I&apos;m an ML research engineer and M.Sc. student in Robotics,
+      Cognition, Intelligence at TU Munich. I work on perception for machines
+      that act in the physical world: end-to-end models for automated driving
+      at BMW, and 3D vision for humanoid soccer robots with FC Isar Robotics.
     </p>
     <p>
-      My pull toward machine learning started during my thesis with Bosch,
-      reverse-engineering a vehicle&apos;s control systems to build a real-time
-      driver-assistance model on embedded hardware. That direction is no longer
-      just a side interest — at BMW, I work directly on 3D perception for
-      end-to-end automated driving, directly on the vehicle&apos;s custom
-      compute stack. My Master&apos;s in Robotics, Cognition and Intelligence at
-      TU Munich is where I&apos;m turning that experience into depth: moving
-      from well-built software toward intelligent systems that operate reliably
-      in the real world.
+      Before that, I spent four years as a software engineer at Capgemini, most
+      recently leading an engineering team of 8. That taught me how to build systems
+      that hold up in production. My move into machine learning started with
+      my research thesis, supervised by Bosch, where I built a multimodal model
+      that predicts braking from camera and vehicle data in under 8 ms on a
+      Raspberry Pi.
     </p>
   </StyledIntro>
 );

@@ -3,12 +3,12 @@ import styled from "styled-components";
 import { AboutSection } from "./AboutSection";
 
 const FOCUS = [
-  "Physical / embodied AI",
-  "Edge inference",
-  "Autonomous systems & ADAS",
-  "Computer vision",
-  "Multimodal architectures",
+  "Physical AI",
+  "3D perception",
+  "World models",
+  "End-to-end autonomous driving",
   "Robotics",
+  "Edge inference",
 ];
 
 const TagList = styled.ul`
