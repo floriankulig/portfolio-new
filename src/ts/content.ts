@@ -1,51 +1,22 @@
 import { PROJECTS } from "./projects";
-import { FeaturedProject, ProjectCategory } from "./types";
 
 const EMAIL = "florian.kulig@tum.de" as const;
+const EMAIL_SUBJECT = "Let's talk autonomous systems — Research opportunity";
+const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent(EMAIL_SUBJECT)}`;
 const LINKEDIN = "https://www.linkedin.com/in/floriankulig" as const;
 const GITHUB = "https://github.com/floriankulig" as const;
-const YEARS_OF_EXPERIENCE = new Date().getFullYear() - 2020;
 
-const FEATURED_PROJECTS_IDS: Array<(typeof PROJECTS)[number]["id"]> = [
-  "neural-navi",
-  "minibev",
-  "hsc",
-];
-const FEATURED_PROJECTS: FeaturedProject[] = FEATURED_PROJECTS_IDS.map((id) => {
-  const project = PROJECTS.find((project) => project.id === id);
-  if (!project) {
-    throw new Error(`Project with ID ${id} not found.`);
-  }
-  return project;
-});
-
-const PROJECT_CATEGORIES: ProjectCategory[] = [
-  {
-    id: "development",
-    title: "Development",
-    color: "#87CEEB",
-    legerTitle: "Shit that works.",
-  },
-  {
-    id: "data",
-    title: "Data Science & AI",
-    color: "#FF6347",
-    legerTitle: "Data digging.",
-  },
-  {
-    id: "design",
-    title: "Design",
-    color: "#20B2AA",
-    legerTitle: "Beautiful stuff.",
-  },
-];
+/** The first projects are shown with their cover image, the rest as a list. */
+const FEATURED_COUNT = 3;
+const FEATURED_PROJECTS = PROJECTS.slice(0, FEATURED_COUNT);
+const MORE_PROJECTS = PROJECTS.slice(FEATURED_COUNT);
 
 export {
   EMAIL,
   FEATURED_PROJECTS,
   GITHUB,
   LINKEDIN,
-  PROJECT_CATEGORIES,
+  MAILTO,
+  MORE_PROJECTS,
   PROJECTS,
-  YEARS_OF_EXPERIENCE,
 };

@@ -1,4 +1,3 @@
-import { rgba } from "polished";
 import React from "react";
 import styled from "styled-components";
 
@@ -9,58 +8,75 @@ export const Entries = styled.div`
 `;
 
 const StyledEntry = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-
   .head {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.5rem 1rem;
+    gap: 0 1.5rem;
     justify-content: space-between;
-
-    h3 {
-      font-size: clamp(1.25rem, 3vw, 1.5rem);
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      color: var(--text1);
+  }
+  h3 {
+    font-size: 1.0625rem;
+    letter-spacing: -0.015em;
+    line-height: 1.5;
+  }
+  .meta {
+    font-size: 0.9375rem;
+    color: var(--text3);
+    white-space: nowrap;
+  }
+  .now {
+    color: var(--text1);
+    &::before {
+      content: "";
+      display: inline-block;
+      width: 0.4375rem;
+      height: 0.4375rem;
+      margin-right: 0.5rem;
+      border-radius: 50%;
+      background: #3f9d6b;
+      vertical-align: 0.0625rem;
     }
-
-    .meta {
-      font-family: var(--jakarta);
-      font-size: 0.9375rem;
-      color: var(--text3);
-      white-space: nowrap;
+    &::after {
+      content: ", ";
     }
   }
-
   p {
-    font-family: var(--jakarta);
-    font-size: clamp(1rem, 2vw, 1.125rem);
-    line-height: 1.6;
-    color: ${({ theme }) => rgba(theme.text2, 0.85)};
+    padding-top: 0.25rem;
     max-width: 62ch;
-
-    b {
-      font-weight: 600;
-      color: var(--text2);
-    }
+    text-wrap: pretty;
+  }
+  .org {
+    color: var(--text3);
+    padding-top: 0;
   }
 `;
 
 interface EntryProps {
   title: string;
+  org: string;
   meta: string;
-  children?: React.ReactNode;
+  /** Marks what is happening right now. */
+  now?: boolean;
+  children: React.ReactNode;
 }
 
-export const Entry: React.FC<EntryProps> = ({ title, meta, children }) => (
+export const Entry: React.FC<EntryProps> = ({
+  title,
+  org,
+  meta,
+  now,
+  children,
+}) => (
   <StyledEntry>
     <div className="head">
       <h3>{title}</h3>
-      <span className="meta">{meta}</span>
+      <span className="meta">
+        {now && <span className="now">Now</span>}
+        {meta}
+      </span>
     </div>
-    {children}
+    <p className="org">{org}</p>
+    <p>{children}</p>
   </StyledEntry>
 );

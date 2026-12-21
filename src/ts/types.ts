@@ -1,45 +1,29 @@
-import { PROJECT_CATEGORIES } from "./content";
+import type { StaticImageData } from "next/image";
 
 export interface Project {
   id: string;
   title: string;
-  featureDescription: string;
-  projectBackground: string;
-  featureImage: string;
-  gradient: string;
+  /** One line, shown next to the cover image. */
+  summary: string;
+  /** Two or three sentences for the project page. */
+  description: string;
+  image: ProjectImage;
   technologies: string[];
   keywords: string[];
+  date: string;
   externalLink?: string;
   github?: string;
-  categories: Array<(typeof PROJECT_CATEGORIES)[number]["id"]>;
-  client?: string;
-  clientLink?: string;
-  services?: string[];
-  date: string;
-  roles?: ProjectRole[];
-  stillDeveloping?: boolean;
-  sections?: {
-    parallaxImages?: ParallaxImagesSection;
-  };
+  client?: ProjectPerson;
+  team?: ProjectPerson[];
 }
 
-export interface ProjectRole {
+export interface ProjectImage {
+  src: StaticImageData;
+  alt: string;
+  caption?: string;
+}
+
+export interface ProjectPerson {
   name: string;
-  responsibilities?: string[];
   link?: string;
 }
-
-export interface ParallaxImagesSection {
-  bgImage: string;
-  mainImage: string;
-  sideImages?: string[];
-}
-
-export interface ProjectCategory {
-  id: string;
-  title: string;
-  legerTitle: string;
-  color: string;
-}
-
-export interface FeaturedProject extends Project {}

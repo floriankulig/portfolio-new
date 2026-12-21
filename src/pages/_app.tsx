@@ -1,40 +1,40 @@
-import { PageLoader } from "components/layout/PageLoader";
-import { OverlayProvider } from "context/overlay-context";
-import { useDevice } from "hooks";
+import { Footer } from "components/Footer";
+import { Header } from "components/Header";
 import type { AppProps } from "next/app";
 import Head from "next/head";
 import { ThemeProvider } from "styled-components";
-import { GlobalStyle, POPPINS, theme } from "styles";
-import { JAKARTA } from "styles/fonts";
+import { GlobalStyle, JAKARTA, POPPINS, theme } from "styles";
 
 export default function App({ Component, pageProps, router }: AppProps) {
-  const { isTouchDevice } = useDevice();
-  const usedTheme = { ...theme, isTouch: isTouchDevice };
   return (
     <>
       <Head>
-        <title>Florian Kulig | Portfolio</title>
-        <meta name="description" content="Portfolio of Florian Kulig" />
+        <title>Florian Kulig, ML Researcher</title>
+        <meta
+          key="description"
+          name="description"
+          content="Florian Kulig, machine learning researcher in Munich. World models and 3D vision for robots."
+        />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="favicon/favicon.ico" />
+        <link rel="icon" href="/favicon/favicon.ico" />
         <link
           rel="apple-touch-icon"
           sizes="180x180"
-          href="favicon/apple-touch-icon.png"
+          href="/favicon/apple-touch-icon.png"
         />
         <link
           rel="icon"
           type="image/png"
           sizes="32x32"
-          href="favicon/favicon-32x32.png"
+          href="/favicon/favicon-32x32.png"
         />
         <link
           rel="icon"
           type="image/png"
           sizes="16x16"
-          href="favicon/favicon-16x16.png"
+          href="/favicon/favicon-16x16.png"
         />
-        <link rel="manifest" href="site.webmanifest"></link>
+        <link rel="manifest" href="/site.webmanifest"></link>
       </Head>
       <style jsx global>{`
         :root {
@@ -42,13 +42,14 @@ export default function App({ Component, pageProps, router }: AppProps) {
           --jakarta: ${JAKARTA.style.fontFamily};
         }
       `}</style>
-      <ThemeProvider theme={usedTheme}>
-        <OverlayProvider>
-          <GlobalStyle />
-          <PageLoader router={router}>
-            <Component {...pageProps} />
-          </PageLoader>
-        </OverlayProvider>
+      <ThemeProvider theme={theme}>
+        <GlobalStyle />
+        <Header />
+        {/* The key restarts the fade on every page change. */}
+        <div className="page" key={router.asPath.split("#")[0]}>
+          <Component {...pageProps} />
+        </div>
+        <Footer />
       </ThemeProvider>
     </>
   );
