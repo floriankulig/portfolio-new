@@ -96,7 +96,6 @@ const AboutPage = () => (
               now
             >
               Machine learning, computer vision and autonomous systems.
-              Deutschlandstipendium recipient.
             </Entry>
             <Entry
               title="B.Sc. Computer Science"
