@@ -45,7 +45,7 @@ const AboutPage = () => (
         <Entries>
           <Entry
             title="Machine Learning Researcher, World Modeling & Vision"
-            org="Isar Robotics, student team, part-time"
+            org="Isar Robotics, student team"
             meta="since Nov 2026"
             now
           >
@@ -55,7 +55,7 @@ const AboutPage = () => (
           </Entry>
           <Entry
             title="Student Research Engineer, Automated Driving"
-            org="BMW, part-time"
+            org="BMW"
             meta="since Oct 2026"
             now
           >
