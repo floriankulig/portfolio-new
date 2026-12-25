@@ -111,8 +111,8 @@ const AboutPage = () => (
       <Reveal>
         <AboutSection label="Focus">
           <p>
-            World models, 3D perception, end-to-end driving, robotics, edge
-            inference.
+            Deep learning for robotics and automated driving, computer vision,
+            multimodal models, edge inference.
           </p>
         </AboutSection>
       </Reveal>

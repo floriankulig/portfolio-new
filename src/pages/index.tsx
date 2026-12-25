@@ -60,8 +60,8 @@ const Home = () => {
         <div>
           <h1>Machine Learning Researcher</h1>
           <p>
-            World models and 3D vision for robots that move. M.Sc. student at TU
-            Munich, part-time at BMW and Isar Robotics.
+            Machine learning for robots and vehicles that act in the real world.
+            M.Sc. student at TU Munich, part-time at BMW and Isar Robotics.
           </p>
         </div>
         <PointCloud />

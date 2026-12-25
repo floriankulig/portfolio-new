@@ -13,7 +13,7 @@ export default function App({ Component, pageProps, router }: AppProps) {
         <meta
           key="description"
           name="description"
-          content="Florian Kulig, machine learning researcher in Munich. World models and 3D vision for robots."
+          content="Florian Kulig, machine learning researcher in Munich. Machine learning for robots and vehicles that act in the real world."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon/favicon.ico" />
